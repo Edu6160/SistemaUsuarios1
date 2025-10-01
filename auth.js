@@ -1,0 +1,19 @@
+const jwt = require("jsonwebtoken");
+
+function autenticarToken(req, res, next) {
+    const authHeader = req.headers["authorization"];
+    const token = authHeader && authHeader.split("")[1];
+    
+    if(!token) {
+        return res.status(401).json({erro: " Usuário não autênticado"});
+    }
+
+    jwt.verify(token, "meu-segredo", (erro, usuario) => {
+        if (erro) {
+            res.json({ erro: "Seu token não é válido"});
+        }
+
+        req.usuario = usuario;
+        next();
+    })
+};
